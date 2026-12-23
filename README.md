@@ -119,3 +119,22 @@ HireWise-AI/
 ```
 
 > **Note:** Remember never to commit `backend/.env` or personal resumes in `backend/data/uploads/` to GitHub — both are already excluded in `.gitignore`.
+
+---
+
+## Deploying as a Single App on Vercel
+
+This repository includes a root [vercel.json](vercel.json) using **Vercel Services** so both the **React (Vite) frontend** and **FastAPI backend** deploy under **one Vercel project and one domain**:
+
+- `/api/*`, `/health`, `/docs`, `/openapi.json` → routed to `backend/` (`app.main:app`)
+- All other routes (`/`, `/jobs`, `/upload`, `/candidates`, ...) → routed to `frontend/` (Vite `dist/`)
+
+### Setup Steps on Vercel
+1. Import this GitHub repository in Vercel (**keep Root Directory at the repository root**, NOT `frontend` or `backend`).
+2. Add Environment Variables under **Project Settings → Environment Variables**:
+   - `GOOGLE_API_KEY` = your Google AI Studio API key
+   - `GEMINI_MODEL` = `gemini-3.5-flash-lite` *(optional — already the default)*
+   - *(Do **not** set `DATABASE_URL=sqlite:///./data/hirewise.db` on Vercel; when unset, the app automatically uses writable `/tmp/hirewise-data/hirewise.db`.)*
+3. Deploy!
+
+> **Important demo note:** Vercel's serverless filesystem (`/tmp`) is **ephemeral**, so SQLite records and uploaded resumes may reset on cold starts or redeploys. This works great for a live college demo; for permanent cloud persistence later, point `DATABASE_URL` to a hosted PostgreSQL database (such as Neon or Supabase).
