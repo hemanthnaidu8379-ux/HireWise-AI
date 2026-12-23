@@ -1,0 +1,23 @@
+Priya Nair
+Email: priya.nair@example.com
+Phone: +91-9123456780
+Location: Pune, India
+
+Summary
+Enthusiastic Computer Science graduate with strong Python fundamentals, basic SQL knowledge, and internship experience in Flask web apps. Eager to learn modern frontend frameworks and AI workflows.
+
+Skills
+Python, Flask, HTML, CSS, JavaScript, SQL, Git, Pandas, Data Analysis
+
+Experience
+Web Development Intern | BrightCode Studio (6 months, 2025)
+- Created CRUD backend routes in Flask connected to a local SQLite database.
+- Designed simple dashboard pages using HTML, CSS, and vanilla JavaScript.
+- Collaborated with mentors using Git and GitHub pull requests.
+
+Projects
+Campus Event Tracker: Built a college event registration website using Python, Flask, and SQLite.
+Student Marks Analyzer: Used Pandas and Matplotlib to visualize semester grades.
+
+Education
+B.E. in Information Technology, Pune University (2025)

@@ -1,0 +1,26 @@
+Aarav Sharma
+Email: aarav.sharma@example.com
+Phone: +91-9876543210
+Location: Bengaluru, India
+
+Summary
+Detail-oriented Full-Stack Developer with 2 years of experience building scalable REST APIs and modern web applications using Python, FastAPI, React, TypeScript, and SQL.
+
+Skills
+Python, FastAPI, React, TypeScript, Tailwind CSS, SQLite, PostgreSQL, REST APIs, LangChain, Git, Docker, Unit Testing (pytest)
+
+Experience
+Software Developer | NovaTech Solutions (2024 - Present)
+- Built FastAPI microservices serving 20,000+ daily requests with Pydantic validation and SQLAlchemy ORM.
+- Developed responsive React + TypeScript dashboards styled with Tailwind CSS, reducing page load times by 35%.
+- Integrated Google Gemini API with LangChain to automate internal document summarization workflows.
+
+Software Intern | PixelCraft Labs (2023 - 2024)
+- Implemented automated PDF text extraction pipelines in Python using pypdf and python-docx.
+- Wrote pytest unit tests improving API route coverage from 52% to 88%.
+
+Projects
+SmartDocs Q&A: RAG-based PDF question-answering assistant built with Python, FastAPI, LangChain, and React.
+
+Education
+B.Tech in Computer Science and Engineering, National Institute of Technology (2023)
