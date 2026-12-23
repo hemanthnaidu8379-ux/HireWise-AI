@@ -11,7 +11,8 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 IS_VERCEL = bool(os.getenv("VERCEL"))
 BACKEND_DIR = Path(__file__).resolve().parents[2]
 # Vercel's deployment filesystem is read-only everywhere except /tmp.
-DATA_DIR = Path("/tmp/hirewise-data") if IS_VERCEL else (BACKEND_DIR / "data")
+DEFAULT_DATA_DIR = Path("/tmp/hirewise-data") if IS_VERCEL else (BACKEND_DIR / "data")
+DATA_DIR = Path(os.getenv("DATA_DIR") or DEFAULT_DATA_DIR).expanduser()
 UPLOADS_DIR = DATA_DIR / "uploads"
 SAMPLE_RESUMES_DIR = BACKEND_DIR / "data" / "sample_resumes"
 

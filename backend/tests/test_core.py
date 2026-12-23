@@ -1,5 +1,10 @@
 """Lightweight backend unit tests covering validation, helpers, routing, and Jobs API."""
 
+import os
+import subprocess
+import sys
+from pathlib import Path
+
 from fastapi.testclient import TestClient
 
 from app.ai.graph.nodes import route_by_status
@@ -18,6 +23,56 @@ def test_health_endpoint():
     body = response.json()
     assert body["status"] == "ok"
     assert body["app"] == "HireWise AI"
+
+
+def test_configured_data_directory_controls_storage_paths(tmp_path):
+    configured_dir = tmp_path / "render-data"
+    env = os.environ.copy()
+    env["DATA_DIR"] = str(configured_dir)
+    env.pop("DATABASE_URL", None)
+    env.pop("VERCEL", None)
+    env.pop("GOOGLE_API_KEY", None)
+    script = """
+import os
+from pathlib import Path
+from app.core.config import DATA_DIR, UPLOADS_DIR, Settings, ensure_data_directories
+
+expected = Path(os.environ["DATA_DIR"])
+assert DATA_DIR == expected
+assert UPLOADS_DIR == expected / "uploads"
+assert Settings(_env_file=None).database_url == "sqlite:///" + (expected / "hirewise.db").as_posix()
+ensure_data_directories()
+assert DATA_DIR.is_dir()
+assert UPLOADS_DIR.is_dir()
+"""
+    subprocess.run(
+        [sys.executable, "-c", script],
+        cwd=Path(__file__).resolve().parents[1],
+        env=env,
+        check=True,
+    )
+
+
+def test_default_data_directory_remains_backend_data():
+    env = os.environ.copy()
+    env.pop("DATA_DIR", None)
+    env.pop("VERCEL", None)
+    env.pop("DATABASE_URL", None)
+    env.pop("GOOGLE_API_KEY", None)
+    script = """
+from app.core.config import BACKEND_DIR, DATA_DIR, UPLOADS_DIR, Settings
+
+expected = BACKEND_DIR / "data"
+assert DATA_DIR == expected
+assert UPLOADS_DIR == expected / "uploads"
+assert Settings(_env_file=None).database_url == "sqlite:///" + (expected / "hirewise.db").as_posix()
+"""
+    subprocess.run(
+        [sys.executable, "-c", script],
+        cwd=Path(__file__).resolve().parents[1],
+        env=env,
+        check=True,
+    )
 
 
 def test_safe_json_roundtrip():

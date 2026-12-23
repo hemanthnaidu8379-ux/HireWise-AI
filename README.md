@@ -138,3 +138,9 @@ This repository includes a root [vercel.json](vercel.json) using **Vercel Servic
 3. Deploy!
 
 > **Important demo note:** Vercel's serverless filesystem (`/tmp`) is **ephemeral**, so SQLite records and uploaded resumes may reset on cold starts or redeploys. This works great for a live college demo; for permanent cloud persistence later, point `DATABASE_URL` to a hosted PostgreSQL database (such as Neon or Supabase).
+
+## Deploying the Backend on Render with SQLite
+
+For persistent SQLite and resume storage, create a Render persistent disk mounted at `/var/data` and set the backend environment variable `DATA_DIR=/var/data`. The backend stores the database at `/var/data/hirewise.db` and uploaded resumes under `/var/data/uploads/`. Leave `DATABASE_URL` unset to use this path-derived SQLite URL; if you set it explicitly, point it to the same database file.
+
+Use `backend` as the service root directory, `pip install -r requirements.txt` as the build command, and `uvicorn app.main:app --host 0.0.0.0 --port $PORT` as the start command.
